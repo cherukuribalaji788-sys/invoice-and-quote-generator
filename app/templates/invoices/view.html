@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ inv.number }}</h3>
+<p>
+  <strong>Client:</strong> {{ inv.client.name }}<br>
+  <strong>Issued:</strong> {{ inv.issue_date }} &nbsp; <strong>Due:</strong> {{ inv.due_date }}<br>
+    <strong>Status:</strong> {{ inv.display_status }}
+</p>
+<table class="table">
+  <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th class="text-end">Total</th></tr></thead>
+  <tbody>
+  {% for it in inv.items %}
+    <tr><td>{{ it.description }}</td><td>{{ it.quantity }}</td>
+        <td>{{ it.unit_price }}</td><td class="text-end">{{ it.total }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="text-end">
+  Subtotal: {{ inv.subtotal }}<br>
+  Tax ({{ inv.tax_rate }}%): {{ inv.tax_amount }}<br>
+  <strong>Total: {{ inv.total }}</strong>
+</p>
+<form method="post" action="{{ url_for('main.invoice_status', invoice_id=inv.id) }}" class="mb-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button name="status" value="sent" class="btn btn-outline-primary btn-sm">Mark as sent</button>
+  <button name="status" value="paid" class="btn btn-outline-success btn-sm">Mark as paid</button>
+  <button name="status" value="draft" class="btn btn-outline-secondary btn-sm">Back to draft</button>
+</form>
+<a class="btn btn-dark btn-sm mb-3" href="{{ url_for('main.invoice_pdf', invoice_id=inv.id) }}">Download PDF</a>
+<form method="post" action="{{ url_for('main.invoice_send', invoice_id=inv.id) }}" class="d-inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-primary btn-sm mb-3">Email to client</button>
+</form>
+<a href="{{ url_for('main.invoices') }}" class="btn btn-link">Back</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Register</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {% for f in [form.company_name, form.email, form.password, form.confirm] %}
+    <div class="mb-3">
+      {{ f.label }} {{ f(class="form-control") }}
+      {% for e in f.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+    </div>
+  {% endfor %}
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+<p class="mt-3">Have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}

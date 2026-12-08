@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Welcome, {{ current_user.company_name }}!</h3>
+<div class="mb-3">
+  <a class="btn btn-primary" href="{{ url_for('main.clients') }}">Manage clients</a>
+  <a class="btn btn-success" href="{{ url_for('main.invoices') }}">Invoices</a>
+</div>
+
+<div class="row text-center mb-4">
+  <div class="col"><div class="card"><div class="card-body">
+    <small>Earned</small><h4>{{ "%.2f"|format(earned) }}</h4></div></div></div>
+  <div class="col"><div class="card"><div class="card-body">
+    <small>Outstanding</small><h4>{{ "%.2f"|format(outstanding) }}</h4></div></div></div>
+  <div class="col"><div class="card"><div class="card-body">
+    <small>Overdue</small><h4>{{ overdue_count }}</h4></div></div></div>
+</div>
+
+<canvas id="revenue" height="120"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById("revenue"), {
+  type: "bar",
+  data: {
+    labels: {{ labels|tojson }},
+    datasets: [{ label: "Revenue (paid)", data: {{ values|tojson }} }]
+  }
+});
+</script>
+{% endblock %}

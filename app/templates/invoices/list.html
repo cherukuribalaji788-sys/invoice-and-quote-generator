@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Invoices</h3>
+  <a class="btn btn-primary" href="{{ url_for('main.invoice_new') }}">+ New invoice</a>
+</div>
+{% for i in invoices %}
+  <a href="{{ url_for('main.invoice_view', invoice_id=i.id) }}" class="text-decoration-none text-dark">
+    <div class="card mb-2"><div class="card-body d-flex justify-content-between">
+      <div><strong>{{ i.number }}</strong><br><small>{{ i.client.name }}</small></div>
+      <div class="text-end">{{ "%.2f"|format(i.total) }}<br><small> {{ i.display_status }}</small></div>
+    </div></div>
+  </a>
+{% else %}
+  <p>No invoices yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,50 @@
+<html>
+<head>
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #222; }
+  h1 { font-size: 24px; margin-bottom: 0; }
+  .muted { color: #666; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th { background: #f0f0f0; text-align: left; padding: 6px; border-bottom: 1px solid #999; }
+  td { padding: 6px; border-bottom: 1px solid #ddd; }
+  .right { text-align: right; }
+  .totals { margin-top: 15px; text-align: right; }
+</style>
+</head>
+<body>
+  <h1>INVOICE</h1>
+  <p class="muted">{{ inv.number }}</p>
+
+  <p>
+    <strong>From:</strong> {{ company }}<br>
+    <strong>Bill to:</strong> {{ inv.client.name }}<br>
+    {% if inv.client.address %}{{ inv.client.address }}<br>{% endif %}
+    {% if inv.client.email %}{{ inv.client.email }}{% endif %}
+  </p>
+  <p>
+    <strong>Issued:</strong> {{ inv.issue_date }}<br>
+    <strong>Due:</strong> {{ inv.due_date }}<br>
+    <strong>Status:</strong> {{ inv.display_status }}
+  </p>
+
+  <table>
+    <tr><th>Description</th><th class="right">Qty</th><th class="right">Price</th><th class="right">Total</th></tr>
+    {% for it in inv.items %}
+    <tr>
+      <td>{{ it.description }}</td>
+      <td class="right">{{ it.quantity }}</td>
+      <td class="right">{{ it.unit_price }}</td>
+      <td class="right">{{ it.total }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="totals">
+    Subtotal: {{ inv.subtotal }}<br>
+    Tax ({{ inv.tax_rate }}%): {{ inv.tax_amount }}<br>
+    <strong>Total: {{ inv.total }}</strong>
+  </div>
+
+  {% if inv.notes %}<p class="muted">Notes: {{ inv.notes }}</p>{% endif %}
+</body>
+</html>

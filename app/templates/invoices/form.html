@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>New invoice</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.client_id.label }} {{ form.client_id(class="form-select") }}</div>
+  <div class="row">
+    <div class="col mb-3">{{ form.issue_date.label }} {{ form.issue_date(class="form-control") }}</div>
+    <div class="col mb-3">{{ form.due_date.label }} {{ form.due_date(class="form-control") }}</div>
+  </div>
+
+  <h5>Line items</h5>
+  <div id="items">
+    <div class="row mb-2 item-row">
+      <div class="col-6"><input name="description" class="form-control" placeholder="Description"></div>
+      <div class="col-2"><input name="quantity" class="form-control" placeholder="Qty" value="1"></div>
+      <div class="col-3"><input name="unit_price" class="form-control" placeholder="Price"></div>
+      <div class="col-1"><button type="button" class="btn btn-outline-danger btn-sm remove">x</button></div>
+    </div>
+  </div>
+  <button type="button" id="add" class="btn btn-outline-secondary btn-sm mb-3">+ Add item</button>
+
+  <div class="mb-3">{{ form.tax_rate.label }} {{ form.tax_rate(class="form-control") }}</div>
+  <div class="mb-3">{{ form.notes.label }} {{ form.notes(class="form-control") }}</div>
+  {{ form.submit(class="btn btn-primary") }}
+  <a href="{{ url_for('main.invoices') }}" class="btn btn-link">Cancel</a>
+</form>
+
+<script>
+const items = document.getElementById("items");
+document.getElementById("add").addEventListener("click", () => {
+  const row = items.querySelector(".item-row").cloneNode(true);
+  row.querySelectorAll("input").forEach(i => i.value = i.name === "quantity" ? "1" : "");
+  items.appendChild(row);
+});
+items.addEventListener("click", e => {
+  if (e.target.classList.contains("remove") && items.children.length > 1) {
+    e.target.closest(".item-row").remove();
+  }
+});
+</script>
+{% endblock %}

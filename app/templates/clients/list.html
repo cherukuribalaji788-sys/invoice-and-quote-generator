@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Clients</h3>
+  <a class="btn btn-primary" href="{{ url_for('main.client_new') }}">+ New client</a>
+</div>
+{% for c in clients %}
+  <div class="card mb-2"><div class="card-body d-flex justify-content-between">
+    <div><strong>{{ c.name }}</strong><br><small>{{ c.email }}</small></div>
+    <div>
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.client_edit', client_id=c.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('main.client_delete', client_id=c.id) }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-outline-danger">Delete</button>
+      </form>
+    </div>
+  </div></div>
+{% else %}
+  <p>No clients yet.</p>
+{% endfor %}
+{% endblock %}
